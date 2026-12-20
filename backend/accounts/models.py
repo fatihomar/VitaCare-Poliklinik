@@ -30,8 +30,16 @@ class UserManager(BaseUserManager):
         return self._create_user(email, password, **extra_fields)
 
 class User(AbstractUser):
+    ROLE_CHOICES = (
+        ('patient', 'Patient'),
+        ('doctor', 'Doctor'),
+        ('admin', 'Admin'),
+    )
     username = None # Remove username field
     email = models.EmailField('email address', unique=True)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='patient')
+    google_sub = models.CharField(max_length=255, unique=True, null=True, blank=True)
+    avatar_url = models.URLField(max_length=500, blank=True, default='')
     
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
@@ -40,3 +48,10 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+class DoctorProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='doctor_profile')
+    specialty_polyclinic = models.CharField(max_length=100)
+
+    def __str__(self):
+        return f"Dr. {self.user.first_name} {self.user.last_name} - {self.specialty_polyclinic}"
