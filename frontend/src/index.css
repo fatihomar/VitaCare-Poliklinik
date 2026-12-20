@@ -5,5 +5,21 @@
 @layer base {
   html {
     font-family: 'Manrope', sans-serif;
+    scroll-behavior: smooth;
   }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-up {
+  animation: fadeSlideUp 0.25s ease-out both;
 }
