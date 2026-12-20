@@ -1,6 +1,10 @@
-from django.urls import path
-from .views import AppointmentCreateView
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import AppointmentViewSet
+
+router = DefaultRouter()
+router.register(r'', AppointmentViewSet, basename='appointment')
 
 urlpatterns = [
-    path('', AppointmentCreateView.as_view(), name='appointment-create'),
+    path('', include(router.urls)),
 ]
